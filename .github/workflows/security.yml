@@ -1,0 +1,18 @@
+name: Cargo Audit & Supply Chain Security
+
+on:
+  schedule:
+    - cron: '0 0 * * 0' # Weekly scan
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  security_audit:
+    name: Dependency Vulnerability Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rustsec/audit-check-action@v1.4.1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}

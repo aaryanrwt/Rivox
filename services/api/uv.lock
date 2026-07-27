@@ -1,0 +1,11 @@
+version = 1
+requires-python = ">=3.11"
+
+[[package]]
+name = "fastapi"
+version = "0.110.0"
+
+[[package]]
+name = "pydantic"
+version = "2.6.4"
+marker = "python_version >= '3.8'"

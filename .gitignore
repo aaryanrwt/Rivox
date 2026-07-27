@@ -1,0 +1,6 @@
+/target
+/.rivox
+rivox.lock
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+# Global code owners
+* @aaryan-rawat
+
+# Subsystem owners
+/src/adapters/ @aaryan-rawat
+/src/cache/ @aaryan-rawat
+/src/sandbox/ @aaryan-rawat
+/src/provenance/ @aaryan-rawat
+/.github/ @aaryan-rawat

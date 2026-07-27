@@ -1,0 +1,20 @@
+[project]
+name = "rivox-polyglot-sample"
+version = "0.1.0"
+
+[ecosystems.python]
+path = "services/api"
+tool = "uv"
+
+[ecosystems.rust]
+path = "services/core"
+tool = "cargo"
+
+[ecosystems.node]
+path = "services/web"
+tool = "pnpm"
+
+[[cross_refs]]
+consumer = "python:services/api"
+dependency = "rust:services/core"
+type = "native_extension"

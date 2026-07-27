@@ -1,0 +1,7 @@
+lockfileVersion: '6.0'
+
+packages:
+  /react@18.2.0:
+    resolution: {integrity: sha512-4ZAE254qN...}
+  /next@14.1.0:
+    resolution: {integrity: sha512-9812A...}
