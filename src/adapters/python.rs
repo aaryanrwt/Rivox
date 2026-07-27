@@ -92,8 +92,10 @@ impl EcosystemAdapter for PythonAdapter {
 
                 // Calculate deterministic hash for node
                 let content_hash = format!(
-                    "sha256:{:x}",
-                    sha2::Sha256::digest(format!("python:{}:{}", name, version).as_bytes())
+                    "sha256:{}",
+                    hex::encode(sha2::Sha256::digest(
+                        format!("python:{}:{}", name, version).as_bytes()
+                    ))
                 );
 
                 nodes.push(GraphNode {

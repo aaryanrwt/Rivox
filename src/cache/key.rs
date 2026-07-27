@@ -17,7 +17,7 @@ pub fn derive_subtree_cache_key(
     for dep_hash in &sorted_deps {
         merkle_hasher.update(dep_hash.as_bytes());
     }
-    let merkle_root = format!("{:x}", merkle_hasher.finalize());
+    let merkle_root = hex::encode(merkle_hasher.finalize());
 
     let raw = format!(
         "{}:{}:{}:{}:{}",
@@ -26,7 +26,7 @@ pub fn derive_subtree_cache_key(
 
     let mut hasher = Sha256::new();
     hasher.update(raw.as_bytes());
-    format!("sha256:{:x}", hasher.finalize())
+    format!("sha256:{}", hex::encode(hasher.finalize()))
 }
 
 #[cfg(test)]

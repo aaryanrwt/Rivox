@@ -62,7 +62,8 @@ async fn main() -> Result<()> {
                 let nodes = adapter.parse_lockfile(&lock_path)?;
 
                 let lock_bytes = std::fs::read(&lock_path)?;
-                let lock_hash = format!("sha256:{:x}", sha2::Sha256::digest(&lock_bytes));
+                let lock_hash =
+                    format!("sha256:{}", hex::encode(sha2::Sha256::digest(&lock_bytes)));
 
                 locked_ecosystems.push(LockedEcosystem {
                     name: eco_name.clone(),
@@ -143,10 +144,10 @@ async fn main() -> Result<()> {
                         from: cr.consumer.clone(),
                         to: cr.dependency.clone(),
                         hash: format!(
-                            "sha256:{:x}",
-                            sha2::Sha256::digest(
+                            "sha256:{}",
+                            hex::encode(sha2::Sha256::digest(
                                 format!("{}:{}", cr.consumer, cr.dependency).as_bytes()
-                            )
+                            ))
                         ),
                     })
                     .collect(),
@@ -193,7 +194,7 @@ async fn main() -> Result<()> {
                     anyhow::bail!("Native lockfile missing: {}", eco.lockfile_path);
                 }
                 let content = std::fs::read(path)?;
-                let hash = format!("sha256:{:x}", sha2::Sha256::digest(&content));
+                let hash = format!("sha256:{}", hex::encode(sha2::Sha256::digest(&content)));
                 if hash != eco.lockfile_hash {
                     anyhow::bail!(
                         "Lockfile hash mismatch for {}: expected {}, got {}",

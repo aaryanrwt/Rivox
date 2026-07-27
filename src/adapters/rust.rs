@@ -112,7 +112,10 @@ impl EcosystemAdapter for RustAdapter {
 
                 // Hash includes unified feature set state if available
                 let hash_input = format!("rust:{}:{}:{}", name, version, metadata_features.len());
-                let content_hash = format!("sha256:{:x}", Sha256::digest(hash_input.as_bytes()));
+                let content_hash = format!(
+                    "sha256:{}",
+                    hex::encode(Sha256::digest(hash_input.as_bytes()))
+                );
 
                 nodes.push(GraphNode {
                     ecosystem: "rust".to_string(),

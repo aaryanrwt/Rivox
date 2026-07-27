@@ -104,7 +104,7 @@ impl LocalCas {
 
             let blob_hash = if !is_dir {
                 let content = fs::read(path)?;
-                let file_hash = format!("sha256:{:x}", Sha256::digest(&content));
+                let file_hash = format!("sha256:{}", hex::encode(Sha256::digest(&content)));
                 self.store_file(&file_hash, path)?;
                 Some(file_hash)
             } else {

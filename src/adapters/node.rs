@@ -100,8 +100,10 @@ impl EcosystemAdapter for NodeAdapter {
                     };
 
                     let content_hash = format!(
-                        "sha256:{:x}",
-                        Sha256::digest(format!("node:{}:{}", name, version).as_bytes())
+                        "sha256:{}",
+                        hex::encode(Sha256::digest(
+                            format!("node:{}:{}", name, version).as_bytes()
+                        ))
                     );
 
                     nodes.push(GraphNode {
