@@ -165,4 +165,34 @@ impl LocalCas {
 
         Ok(())
     }
+
+    pub fn prune(&self, max_age_days: u64) -> Result<usize> {
+        let mut pruned_count = 0;
+        let cutoff_seconds = max_age_days * 86400;
+        let now = std::time::SystemTime::now();
+
+        for root in &[self.base_dir.join("blobs"), self.base_dir.join("trees")] {
+            if !root.exists() {
+                continue;
+            }
+
+            for entry in WalkDir::new(root).into_iter().filter_map(|e| e.ok()) {
+                if entry.file_type().is_file() {
+                    let is_old = entry
+                        .metadata()
+                        .ok()
+                        .and_then(|m| m.modified().ok())
+                        .and_then(|mod_time| now.duration_since(mod_time).ok())
+                        .map(|elapsed| elapsed.as_secs() > cutoff_seconds)
+                        .unwrap_or(false);
+
+                    if is_old && fs::remove_file(entry.path()).is_ok() {
+                        pruned_count += 1;
+                    }
+                }
+            }
+        }
+
+        Ok(pruned_count)
+    }
 }

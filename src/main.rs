@@ -9,7 +9,9 @@ mod graph;
 mod provenance;
 mod sandbox;
 
-use adapters::{EcosystemAdapter, node::NodeAdapter, python::PythonAdapter, rust::RustAdapter};
+use adapters::{
+    EcosystemAdapter, go::GoAdapter, node::NodeAdapter, python::PythonAdapter, rust::RustAdapter,
+};
 use anyhow::Result;
 use cache::LocalCas;
 use clap::{CommandFactory, Parser};
@@ -52,6 +54,7 @@ async fn main() -> Result<()> {
                     "uv" => Box::new(PythonAdapter),
                     "cargo" => Box::new(RustAdapter),
                     "pnpm" => Box::new(NodeAdapter),
+                    "go" => Box::new(GoAdapter),
                     other => {
                         anyhow::bail!("Unsupported tool '{}' for ecosystem '{}'", other, eco_name)
                     }
@@ -177,7 +180,13 @@ async fn main() -> Result<()> {
                 println!("🔍 Local CAS active at {:?}", cas.blob_path(""));
             }
             cli::cache::CacheSubcommand::Prune { days } => {
+                let cas = LocalCas::new()?;
                 println!("🧹 Pruning CAS artifacts older than {} days...", days);
+                let count = cas.prune(days.into())?;
+                println!(
+                    "✨ Successfully pruned {} inactive CAS file/manifest blobs.",
+                    count
+                );
             }
             cli::cache::CacheSubcommand::Export { destination } => {
                 println!("📦 Exporting CAS blobs to {}", destination);
